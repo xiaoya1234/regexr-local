@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#efefee">
+  <title>RegExr · 正则表达式学习、构建与测试</title>
+  <meta name="description" content="离线正则表达式编辑器，支持实时匹配、大文本 Worker 匹配、匹配结果和正则参考。">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body class="theme-light">
+  <div class="container">
+    <header class="header">
+      <div class="brand-area">
+        <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><path d="M0 0v64h64V0H0zm23.8 52H11.78V40.03H23.8V52zm29.96-22.4-5.4 5.23-6.76-11.03-6.93 11.27-5.4-5.23 9.75-7.33-13.05-4.19 3.78-6.6 10.72 8.61-2.9-12.64h7.57l-2.9 12.64 10.79-8.61 3.79 6.6-12.81 4.03 9.67 7.25z"/></svg>
+        <button class="doc-name" id="docName" type="button" title="点击重命名">新建表达式</button>
+      </div>
+      <div class="header-actions">
+        <button class="header-link" id="saveBtn" type="button" title="保存到本地">保存</button>
+        <button class="header-link" id="newBtn" type="button">新建</button>
+        <span class="header-separator"></span>
+        <button class="icon-button theme-toggle" id="themeToggle" type="button" title="切换主题" aria-label="切换主题"><span class="moon-icon">◐</span></button>
+        <a class="header-link github-link" href="https://github.com/skys215/regexr-cn" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </header>
+
+    <main class="app">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <div class="sidebar-heading"><span class="menu-mark">☰</span><span>菜单</span><button id="sidebarCollapse" class="icon-button close-sidebar" title="收起菜单">×</button></div>
+          <label class="side-search"><span>⌕</span><input id="sideSearch" type="search" placeholder="搜索参考内容"></label>
+        </div>
+        <nav class="side-nav" id="sideNav">
+          <button class="nav-item active" data-panel="intro"><span class="nav-icon">⌂</span>介绍</button>
+          <button class="nav-item" data-panel="cheatsheet"><span class="nav-icon">▤</span>备忘单</button>
+          <button class="nav-item" data-panel="reference"><span class="nav-icon">▧</span>参考</button>
+          <button class="nav-item" data-panel="performance"><span class="nav-icon">◴</span>大文本模式</button>
+        </nav>
+        <div class="sidebar-content" id="sidebarContent">
+          <section class="side-panel active" data-content="intro">
+            <p>RegExr 是一个集 <b>学习</b>、<b>构建</b> 和 <b>测试</b> 正则表达式于一身的工具。</p>
+            <hr>
+            <ul>
+              <li>默认使用浏览器原生 JavaScript RegExp；其他语法配置按已声明的兼容子集转换。</li>
+              <li>匹配任务在独立 Worker 中执行。</li>
+              <li>支持全局、忽略大小写、多行等标识。</li>
+              <li>支持匹配结果定位和捕获组查看。</li>
+              <li>支持本地保存、恢复和分享链接。</li>
+              <li>无需登录，无需后端，断网可用。</li>
+            </ul>
+          </section>
+          <section class="side-panel" data-content="cheatsheet">
+            <div class="cheat-group"><h3>字符类</h3><p><code>.</code><span>除换行符外的任意字符</span></p><p><code>\w</code><span>字母、数字或下划线</span></p><p><code>\d</code><span>数字字符</span></p><p><code>\s</code><span>空白字符</span></p><p><code>[abc]</code><span>a、b 或 c 中的一个</span></p><p><code>[^abc]</code><span>除 a、b、c 外的字符</span></p></div>
+            <div class="cheat-group"><h3>锚点</h3><p><code>^</code><span>行或字符串开头</span></p><p><code>$</code><span>行或字符串结尾</span></p><p><code>\b</code><span>单词边界</span></p></div>
+            <div class="cheat-group"><h3>分组与断言</h3><p><code>(abc)</code><span>捕获分组</span></p><p><code>(?:abc)</code><span>非捕获分组</span></p><p><code>(?=abc)</code><span>正向先行断言</span></p><p><code>(?!abc)</code><span>负向先行断言</span></p></div>
+            <div class="cheat-group"><h3>量词</h3><p><code>*</code><span>零次或多次</span></p><p><code>+</code><span>一次或多次</span></p><p><code>?</code><span>零次或一次</span></p><p><code>{2,5}</code><span>重复 2 到 5 次</span></p></div>
+          </section>
+          <section class="side-panel" data-content="reference">
+            <h3>正则标识</h3>
+            <p><code>g</code> 全局匹配，不只返回第一个结果。</p><p><code>i</code> 忽略大小写。</p><p><code>m</code> 多行模式，改变 <code>^</code> 和 <code>$</code> 的行为。</p><p><code>s</code> 让点号匹配换行符。</p><p><code>u</code> 启用 Unicode 模式。</p><p><code>y</code> 从 lastIndex 位置开始粘连匹配。</p>
+            <hr><h3>常见结构</h3><p><code>(a|b)</code> 选择分支。</p><p><code>\1</code> 引用第一个捕获组。</p><p><code>(?&lt;name&gt;...)</code> 命名捕获组。</p><p><code>(?&lt;=...)</code> / <code>(?&lt;!...)</code> 后行断言。</p>
+          </section>
+          <section class="side-panel" data-content="performance">
+            <h3>大文本处理策略</h3>
+            <p>匹配在 Web Worker 中执行，主界面不会被常规匹配循环占用。</p>
+            <ul><li>输入停止后才提交匹配任务（防抖）。</li><li>新任务会终止尚未完成的旧任务。</li><li>结果只保存索引和长度，不复制每个匹配的文本。</li><li>结果列表最多渲染 100 条，避免 DOM 膨胀。</li><li>大文本自动关闭逐字高亮，保留完整匹配统计。</li><li>匹配超时会终止 Worker，避免页面长期卡死。</li></ul>
+            <p class="side-note">注意：浏览器原生正则仍可能因灾难性回溯而超时。Worker 隔离能保护界面响应，但不改变正则本身的复杂度。</p>
+          </section>
+        </div>
+        <footer class="sidebar-footer">RegExr 中文版 · 本地离线版</footer>
+      </aside>
+
+      <div class="workspace">
+        <section class="expression panel">
+          <header class="panel-header expression-header">
+            <h1>表达式</h1>
+            <div class="expression-controls">
+              <select class="select-button engine-select" id="engineSelect" aria-label="执行引擎" title="选择本地 Worker 或远程 API"><option value="local">◇ JavaScript · 本地 Worker</option><option value="remote" disabled>◇ 远程 API · 未配置</option></select>
+              <select class="select-button flavor-select" id="flavorSelect" aria-label="正则语法" title="选择正则语法兼容配置"><option value="javascript">JavaScript</option><option value="python">Python re</option><option value="java">Java Pattern</option><option value="dotnet">.NET Regex</option><option value="pcre2">PCRE2</option><option value="re2">Go / Rust / RE2</option></select>
+              <button class="select-button" id="flagButton" type="button"><span>⚑</span> 标识 <span class="caret">▾</span></button>
+            </div>
+          </header>
+          <div class="pattern-row">
+            <span class="slash">/</span>
+            <div class="pattern-editor" id="patternEditor">
+              <pre class="pattern-highlight" id="patternHighlight" aria-hidden="true"></pre>
+              <input id="patternInput" class="pattern-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" value="(\w+)" aria-label="正则表达式">
+            </div>
+            <span class="slash trailing">/</span>
+            <div class="flag-list" id="flagList" aria-label="正则标识">
+              <button class="flag active" data-flag="g" type="button" title="全局匹配">g</button>
+              <button class="flag" data-flag="i" type="button" title="忽略大小写">i</button>
+              <button class="flag" data-flag="m" type="button" title="多行模式">m</button>
+              <button class="flag" data-flag="s" type="button" title="点号匹配换行">s</button>
+              <button class="flag" data-flag="u" type="button" title="Unicode 模式（按引擎解释）">u</button>
+              <button class="flag" data-flag="y" type="button" title="粘连匹配（仅 JavaScript）">y</button>
+              <button class="flag" data-flag="x" type="button" title="扩展模式（当前语法配置支持时可用）">x</button>
+              <button class="flag" data-flag="U" type="button" title="全局非贪婪（语法配置支持时可用）">U</button>
+            </div>
+            <span class="pattern-error" id="patternError" title="正则表达式错误"></span>
+          </div>
+          <div class="expression-hint"><span id="expressionHint">使用浏览器原生 JavaScript RegExp，在 Worker 中执行</span><span class="shortcut-hint">Ctrl / ⌘ + Enter 立即匹配</span></div>
+        </section>
+
+        <section class="text panel">
+          <header class="panel-header text-header">
+            <h1>文本</h1>
+            <div class="text-tabs"><button class="text-tab active" type="button">测试文本</button><button class="text-tab" id="sampleBtn" type="button">加载示例</button></div>
+            <div class="text-actions"><span class="result-summary" id="resultSummary">等待匹配</span><button id="clearTextBtn" class="small-action" type="button">清空</button></div>
+          </header>
+          <div class="editor-wrap" id="editorWrap">
+            <pre class="highlight-layer" id="highlightLayer" aria-hidden="true"></pre>
+            <textarea id="textInput" class="text-input" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="soft" aria-label="测试文本">RegExr was created by gskinner.com and is proudly hosted by Media Temple.
+
+Edit the Expression &amp; Text to see matches. Roll over matches or the expression for details.
+
+JavaScript and common regex syntax profiles are supported. Validate patterns with the live test text.
+
+The side bar includes a Cheatsheet, full Reference, and Help.</textarea>
+            <div class="editor-corner"><span id="textStats">0 字符 · 0 行</span></div>
+          </div>
+        </section>
+
+        <section class="tools panel">
+          <header class="panel-header tools-header">
+            <h1>工具</h1>
+            <div class="tool-tabs" id="toolTabs">
+              <button class="tool-tab active" data-tool="matches" type="button">匹配结果</button>
+              <button class="tool-tab" data-tool="details" type="button">详细信息</button>
+              <button class="tool-tab" data-tool="replace" type="button">替换</button>
+            </div>
+            <span class="tool-status" id="workerStatus">本地 Worker 就绪</span>
+          </header>
+          <div class="tool-content">
+            <section class="tool-panel active" data-tool-panel="matches">
+              <div class="matches-toolbar"><span id="matchesDescription">尚未执行匹配</span><span id="matchLimitNote"></span></div>
+              <div class="match-list" id="matchList"><div class="empty-state">输入表达式和测试文本以查看匹配结果。</div></div>
+            </section>
+            <section class="tool-panel" data-tool-panel="details">
+              <div class="details-empty" id="detailsEmpty">选择一条匹配结果，查看匹配文本和捕获组。</div>
+              <div class="details-content" id="detailsContent" hidden></div>
+            </section>
+            <section class="tool-panel" data-tool-panel="replace">
+              <div class="replace-toolbar"><label for="replaceInput">替换模板</label><input id="replaceInput" type="text" placeholder="例如：&lt;color name=&quot;palette_$&amp;&quot;&gt;$1&lt;/color&gt;\n" spellcheck="false"><button id="replaceBtn" class="primary-button" type="button">生成结果</button><button id="copyReplaceBtn" class="small-action" type="button">复制结果</button></div>
+              <textarea id="replaceOutput" class="replace-output" readonly placeholder="这里只输出匹配项的替换结果，不包含未匹配文本"></textarea>
+              <p class="replace-note">仅输出匹配项；支持 $&amp;、$1、$2、$&lt;name&gt;，\n / \r / \t 会解析为换行或制表符。全局 g 开启时替换全部匹配项。</p>
+            </section>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./js/config.js"></script>
+  <script src="./js/regex-flavors.js"></script>
+  <script src="./js/regex-api.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
